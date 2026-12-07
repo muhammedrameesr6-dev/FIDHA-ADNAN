@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Fidha &amp; Adnan &#8211; The Wedding</title>
-<link rel="icon" type="image/png" href="assets/cover-couple.jpg">
+<link rel="icon" type="image/jpeg" href="assets/gallery/moment-01.jpg">
 
 <!-- OG / WhatsApp preview -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fidha &amp; Adnan Wedding">
 <meta property="og:title" content="Fidha &amp; Adnan | The Wedding">
 <meta property="og:description" content="Monday, 4 January 2027 &middot; 11:30 AM to 4:30 PM &mdash; Bait Al Izzah, Uruvachal.">
-<meta property="og:image" content="assets/cover-couple.jpg">
-<meta property="og:image:secure_url" content="assets/cover-couple.jpg">
+<meta property="og:image" content="assets/gallery/moment-01.jpg">
+<meta property="og:image:secure_url" content="assets/gallery/moment-01.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Fidha &amp; Adnan | The Wedding">
 <meta name="twitter:description" content="Monday, 4 January 2027 &middot; 11:30 AM to 4:30 PM &mdash; Bait Al Izzah, Uruvachal.">
-<meta name="twitter:image" content="assets/cover-couple.jpg">
+<meta name="twitter:image" content="assets/gallery/moment-01.jpg">
 
 <!-- runtime origins (standard #17) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -114,10 +114,10 @@ body:not(.entered) #petals{display:none}
 #gate.hide{opacity:0;visibility:hidden}
 #gate.gone{display:none}
 #gateCover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  object-position:50% 34%;z-index:0;transform-origin:50% 40%;
+  object-position:50% 42%;z-index:0;transform-origin:50% 44%;
   animation:coverDrift 26s ease-in-out infinite alternate}
 @keyframes coverDrift{from{transform:scale(1.05)}to{transform:scale(1.13)}}
-@media(prefers-reduced-motion:reduce){#gateCover{animation:none;transform:scale(1.05)}}
+@media(prefers-reduced-motion:reduce){#gateCover,#heroPhoto{animation:none;transform:scale(1.05)}}
 .gate-veil{position:absolute;inset:0;z-index:1;pointer-events:none;transition:opacity .6s ease;
   background:linear-gradient(180deg,
     rgba(255,255,255,.46) 0%,rgba(255,255,255,.26) 11%,
@@ -223,6 +223,9 @@ body.admin-on nav{top:34px}
 .hero{position:relative;overflow:hidden;
   min-height:100vh;min-height:100svh;   /* svh so the mobile URL bar can't crop it */
   background:var(--navy)}
+#heroPhoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  object-position:50% 24%;z-index:0;transform-origin:50% 30%;
+  animation:coverDrift 24s ease-in-out infinite alternate}
 .hero-veil{position:absolute;inset:0;z-index:1;pointer-events:none;
   background:linear-gradient(180deg,
     rgba(255,255,255,.30) 0%,rgba(255,255,255,.04) 16%,
@@ -889,7 +892,7 @@ body.pdf-capturing .hero-overlay,body.pdf-capturing #main{transition:none!import
 <!-- GATE — the couple's own photograph: the rose heart above the clouds -->
 <div id="gate">
   <img id="gateCover" alt="" aria-hidden="true" fetchpriority="high" decoding="async"
-       src="assets/cover-couple.jpg">
+       src="assets/gallery/moment-01.jpg">
   <div class="gate-veil"></div>
   <div class="gate-frame"></div>
 
@@ -923,9 +926,7 @@ body.pdf-capturing .hero-overlay,body.pdf-capturing #main{transition:none!import
 
 <!-- HERO -->
 <section class="hero" id="home">
-  <video id="heroVideo" playsinline webkit-playsinline preload="none"
-         poster="assets/bg-pattern.jpg"
-         aria-hidden="true" tabindex="-1"></video>
+  <img id="heroPhoto" src="assets/gallery/moment-03.jpg" alt="" aria-hidden="true" decoding="async">
   <div class="hero-veil"></div>
   <div class="hero-frame"></div>
 
@@ -934,14 +935,6 @@ body.pdf-capturing .hero-overlay,body.pdf-capturing #main{transition:none!import
     <div class="ho-rule"></div>
     <div class="ho-date">Monday &middot; 4 January 2027</div>
   </div>
-
-  <button id="filmSoundBtn" class="no-pdf" type="button" onclick="toggleFilmSound()"
-          aria-label="Mute the film">
-    <svg class="fs-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
-         stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16.5 8.8a4.5 4.5 0 0 1 0 6.4"/><path d="M19 6.3a8 8 0 0 1 0 11.4"/></svg>
-    <svg class="fs-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
-         stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M17 10l4 4M21 10l-4 4"/></svg>
-  </button>
 
   <a class="scroll-ind no-pdf" href="#verse" aria-label="Scroll to the invitation">
     <span>Scroll</span>
@@ -1215,8 +1208,8 @@ var FIREBASE_CONFIG = {
   projectId:""
 };
 
-var DEFAULT_COVER = "assets/cover-couple.jpg";
-var DEFAULT_FILM  = "assets/hero-clouds-sound.mp4";   /* Cloud Nine design film (template asset) */
+var DEFAULT_COVER = "assets/gallery/moment-01.jpg";
+var DEFAULT_FILM  = "";
 /* Couple asked us to choose: soft & romantic. Library copy, never another couple's R2 path.
    Used only until ADMIN sets a track (upload or library) at BGM_PATH. */
 var DEFAULT_BGM   = "assets/wedding-bgm.mp3";   /* Custom piano instrumental uploaded by couple */
@@ -1366,19 +1359,8 @@ function playFilm(v, forceMuted) {
   });
 }
 function startHeroFilm() {
-  var v = document.getElementById("heroVideo");
-  if (!v || !heroVideoUrl || v.dataset.started === "1") return;
-  v.dataset.started = "1";
-  v.loop = false;
-  v.muted = false;            /* the clip carries its own music - play it */
-  try { v.volume = 1; } catch(e){}
-  v.onended = filmDone;
-  v.onerror = filmDone;
-  v.src = heroVideoUrl;
-  try { v.load(); } catch(e){}
-  playFilm(v, false);
   clearTimeout(heroNameTimer);
-  heroNameTimer = setTimeout(filmDone, 15000);
+  heroNameTimer = setTimeout(filmDone, 400);
 }
 function pauseHeroFilm() {
   var v = document.getElementById("heroVideo");
